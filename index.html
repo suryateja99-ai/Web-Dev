@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web-Devs | Professional Web Development · Warangal</title>
+<meta name="description" content="Web-Devs — Professional freelance web development agency in Warangal. We build fast, beautiful, high-converting websites and web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CSS VARIABLES & RESET
+========================================================= */
+:root {
+  --navy:     #070d1f;
+  --navy2:    #0c1530;
+  --navy3:    #111c3a;
+  --blue:     #2563eb;
+  --blue2:    #3b82f6;
+  --cyan:     #06b6d4;
+  --white:    #f0f4ff;
+  --white2:   #dce5ff;
+  --muted:    #8896b3;
+  --border:   rgba(99,130,255,0.12);
+  --border2:  rgba(99,130,255,0.22);
+  --glow:     rgba(37,99,235,0.35);
+  --grad:     linear-gradient(135deg, #2563eb, #06b6d4);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* =========================================================
+   CUSTOM CURSOR
+========================================================= */
+.cur-dot {
+  width:8px; height:8px; border-radius:50%;
+  background: var(--cyan);
+  position:fixed; top:0; left:0;
+  pointer-events:none; z-index:9999;
+  transition: transform .08s;
+}
+.cur-ring {
+  width:34px; height:34px; border-radius:50%;
+  border:1.5px solid rgba(6,182,212,0.6);
+  position:fixed; top:0; left:0;
+  pointer-events:none; z-index:9998;
+  transition: transform .18s ease, width .2s, height .2s, border-color .2s;
+}
+.cur-ring.hov {
+  width:52px; height:52px;
+  border-color: var(--blue2);
+}
+
+/* =========================================================
+   GRAIN OVERLAY
+========================================================= */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.025;
+  pointer-events:none;
+  z-index:9990;
+}
+
+/* =========================================================
+   LOADER
+========================================================= */
+#loader {
+  position:fixed; inset:0;
+  background: var(--navy);
+  z-index:10000;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:1.5rem;
+  transition: opacity .8s ease, visibility .8s;
+}
+#loader.gone { opacity:0; visibility:hidden; }
+.loader-logo-wrap { animation: loaderPulse 1.5s ease infinite; }
+@keyframes loaderPulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+.loader-bar-track {
+  width:180px; height:2px; background:var(--border2);
+  position:relative; overflow:hidden;
+}
+.loader-bar-fill {
+  height:100%; background: var(--grad);
+  animation: loaderFill 2s ease forwards;
+}
+@keyframes loaderFill { from{width:0} to{width:100%} }
+.loader-text {
+  font-family:'Syne', sans-serif;
+  font-size:.65rem; letter-spacing:.4em;
+  text-transform:uppercase; color:var(--muted);
+}
+
+/* =========================================================
+   NAV
+========================================================= */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:1.2rem 5vw;
+  display:flex; align-items:center; justify-content:space-between;
+  transition: background .4s, box-shadow .4s;
+}
+nav.stuck {
+  background:rgba(7,13,31,0.92);
+  backdrop-filter:blur(20px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-logo { display:flex; align-items:center; gap:.7rem; text-decoration:none; }
+.nav-logo svg { width:36px; height:36px; }
+.nav-logo-text {
+  font-family:'Syne', sans-serif;
+  font-size:1.15rem; font-weight:700;
+  color:var(--white); letter-spacing:-.01em;
+}
+.nav-logo-text span { color:var(--cyan); }
+
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  font-size:.85rem; font-weight:500;
+  color:var(--muted); text-decoration:none;
+  transition:color .25s;
+}
+.nav-links a:hover { color:var(--white); }
+
+.nav-cta {
+  font-family:'Syne', sans-serif;
+  font-size:.78rem; font-weight:600;
+  letter-spacing:.05em;
+  color:var(--white); text-decoration:none;
+  background:var(--blue);
+  padding:.6rem 1.4rem;
+  border-radius:6px;
+  transition:background .25s, transform .2s, box-shadow .3s;
+  box-shadow:0 0 0 0 var(--glow);
+}
+.nav-cta:hover {
+  background:var(--blue2);
+  transform:translateY(-1px);
+  box-shadow:0 0 24px var(--glow);
+}
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1001; }
+.hamburger span { width:22px; height:1.5px; background:var(--white); display:block; transition:.3s; }
+.hamburger.open span:nth-child(1){ transform:rotate(45deg) translate(4px,5px); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform:rotate(-45deg) translate(4px,-5px); }
+
+/* Mobile Menu */
+.mob-menu {
+  display:none; position:fixed; inset:0;
+  background:rgba(7,13,31,0.98); backdrop-filter:blur(20px);
+  z-index:999; flex-direction:column;
+  align-items:center; justify-content:center; gap:2rem;
+}
+.mob-menu.open { display:flex; }
+.mob-menu a {
+  font-family:'Syne', sans-serif;
+  font-size:2rem; font-weight:700;
+  color:var(--white); text-decoration:none;
+  transition:color .2s;
+}
+.mob-menu a:hover { color:var(--cyan); }
+
+/* =========================================================
+   HERO
+========================================================= */
+#hero {
+  min-height:100vh;
+  display:flex; align-items:center;
+  position:relative; overflow:hidden;
+  padding:0 5vw;
+}
+
+/* Animated mesh grid background */
+.hero-grid-bg {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 70% 70% at 60% 50%, black 0%, transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 50%, black 0%, transparent 80%);
+}
+
+/* Floating glowing orbs */
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(80px); pointer-events:none;
+  animation:orbFloat 8s ease-in-out infinite;
+}
+.orb1 {
+  width:500px; height:500px;
+  background:radial-gradient(circle, rgba(37,99,235,0.25), transparent 70%);
+  right:-100px; top:10%;
+  animation-delay:0s;
+}
+.orb2 {
+  width:300px; height:300px;
+  background:radial-gradient(circle, rgba(6,182,212,0.15), transparent 70%);
+  left:10%; bottom:20%;
+  animation-delay:-4s;
+}
+@keyframes orbFloat {
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-30px) scale(1.05); }
+}
+
+/* Hero code snippet decoration */
+.hero-code-deco {
+  position:absolute;
+  right:5vw; top:50%;
+  transform:translateY(-50%);
+  width:min(520px, 45vw);
+  background:rgba(12,21,48,0.8);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:1.5rem;
+  backdrop-filter:blur(10px);
+  box-shadow:0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+  font-family:'DM Mono', monospace;
+  font-size:clamp(.65rem,.9vw,.8rem);
+  line-height:1.7;
+  animation:codeFloat 6s ease-in-out infinite;
+}
+@keyframes codeFloat {
+  0%,100%{ transform:translateY(-50%) translateX(0) rotate(0deg); }
+  33%{ transform:translateY(-52%) translateX(-6px) rotate(-.3deg); }
+  66%{ transform:translateY(-48%) translateX(6px) rotate(.3deg); }
+}
+.code-topbar {
+  display:flex; align-items:center; gap:.5rem;
+  margin-bottom:1rem;
+  padding-bottom:.75rem;
+  border-bottom:1px solid var(--border);
+}
+.code-dot { width:10px; height:10px; border-radius:50%; }
+.cd1{background:#ff5f57;} .cd2{background:#febc2e;} .cd3{background:#28c840;}
+.code-filename { font-family:'Syne',sans-serif; font-size:.65rem; color:var(--muted); margin-left:.5rem; }
+.c-kw  { color:#7dd3fc; }
+.c-fn  { color:#60efca; }
+.c-str { color:#fde68a; }
+.c-cm  { color:var(--muted); font-style:italic; }
+.c-val { color:#f9a8d4; }
+.c-tag { color:#93c5fd; }
+.c-att { color:#6ee7b7; }
+.c-num { color:#fbbf24; }
+.typing-cursor { display:inline-block; width:2px; height:1em; background:var(--cyan); animation:blink 1s step-end infinite; vertical-align:text-bottom; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+.hero-content {
+  max-width:600px; position:relative; z-index:2;
+  animation:heroIn 1s ease .3s both;
+}
+@keyframes heroIn {
+  from{ opacity:0; transform:translateX(-30px); }
+  to{ opacity:1; transform:translateX(0); }
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:rgba(37,99,235,0.12);
+  border:1px solid rgba(37,99,235,0.3);
+  padding:.35rem .9rem;
+  border-radius:100px;
+  margin-bottom:1.5rem;
+}
+.badge-dot { width:6px; height:6px; border-radius:50%; background:var(--cyan); animation:pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(6,182,212,.6);} 50%{box-shadow:0 0 0 6px rgba(6,182,212,0);} }
+.badge-text { font-size:.72rem; font-weight:500; color:var(--cyan); letter-spacing:.04em; }
+
+.hero-title {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(2.8rem,5.5vw,5rem);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-.03em;
+  margin-bottom:1.25rem;
+}
+.hero-title .line-grad {
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub {
+  font-size:1.05rem; font-weight:300;
+  color:var(--muted); line-height:1.75;
+  max-width:480px; margin-bottom:2.5rem;
+}
+
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+
+.btn-primary {
+  font-family:'Syne', sans-serif;
+  font-size:.85rem; font-weight:600;
+  color:#fff; background:var(--blue);
+  padding:.85rem 2rem; border-radius:8px;
+  text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;
+  transition:all .25s;
+  box-shadow:0 4px 20px rgba(37,99,235,.3);
+}
+.btn-primary:hover { background:var(--blue2); transform:translateY(-2px); box-shadow:0 8px 30px var(--glow); }
+.btn-primary svg { transition:transform .25s; }
+.btn-primary:hover svg { transform:translateX(3px); }
+
+.btn-outline {
+  font-family:'Syne', sans-serif;
+  font-size:.85rem; font-weight:600;
+  color:var(--white2); border:1.5px solid var(--border2);
+  padding:.85rem 2rem; border-radius:8px;
+  text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;
+  transition:all .25s; background:transparent;
+}
+.btn-outline:hover { border-color:var(--blue2); color:var(--white); background:rgba(37,99,235,.08); }
+
+.hero-scroll-ind {
+  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.4rem;
+  z-index:2; animation:heroIn 1s ease 1s both;
+}
+.hero-scroll-ind span { font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); }
+.scroll-arrow { width:1px; height:40px; background:linear-gradient(to bottom,var(--blue),transparent); animation:scrollPulse 2s ease infinite; }
+@keyframes scrollPulse { 0%{opacity:0;transform:scaleY(0);transform-origin:top;} 50%{opacity:1;transform:scaleY(1);} 100%{opacity:0;} }
+
+/* =========================================================
+   TRUST BAR
+========================================================= */
+#trustbar {
+  padding:1.5rem 5vw;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:rgba(12,21,48,0.5);
+}
+.trustbar-inner {
+  display:flex; align-items:center; justify-content:center;
+  gap:3rem; flex-wrap:wrap;
+}
+.trust-item {
+  display:flex; align-items:center; gap:.6rem;
+}
+.trust-icon { font-size:1.1rem; }
+.trust-label { font-size:.78rem; font-weight:500; color:var(--muted); white-space:nowrap; }
+.trust-label strong { color:var(--white2); }
+.trust-sep { width:1px; height:20px; background:var(--border2); }
+
+/* =========================================================
+   SECTION COMMONS
+========================================================= */
+section { padding:6rem 5vw; }
+.section-tag {
+  font-size:.65rem; font-weight:600; letter-spacing:.35em;
+  text-transform:uppercase; color:var(--cyan);
+  display:flex; align-items:center; gap:.75rem;
+  margin-bottom:1rem;
+}
+.section-tag::before { content:''; width:24px; height:2px; background:var(--cyan); border-radius:2px; }
+
+.section-title {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:800; letter-spacing:-.02em;
+  line-height:1.1;
+}
+.section-title span {
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.section-sub {
+  font-size:.95rem; color:var(--muted);
+  line-height:1.8; max-width:520px;
+  margin-top:.75rem;
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
+#services { background:var(--navy2); }
+
+.services-top {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; margin-bottom:4rem; align-items:end;
+}
+.services-cta-text {
+  font-size:.85rem; color:var(--muted); line-height:1.8;
+  align-self:end;
+}
+.services-cta-text a { color:var(--cyan); text-decoration:none; transition:opacity .2s; }
+.services-cta-text a:hover { opacity:.7; }
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+
+.svc-card {
+  background:var(--navy);
+  padding:2.25rem;
+  position:relative; overflow:hidden;
+  transition:background .3s;
+  cursor:default;
+}
+.svc-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height:2px; background:var(--grad);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .4s ease;
+}
+.svc-card:hover { background:#0c1530; }
+.svc-card:hover::before { transform:scaleX(1); }
+
+.svc-num {
+  font-family:'Syne', sans-serif;
+  font-size:.65rem; letter-spacing:.2em;
+  color:var(--muted); margin-bottom:1.25rem;
+}
+.svc-icon {
+  width:44px; height:44px;
+  background:rgba(37,99,235,.12);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.25rem; margin-bottom:1.25rem;
+  transition:background .3s, box-shadow .3s;
+}
+.svc-card:hover .svc-icon {
+  background:rgba(37,99,235,.2);
+  box-shadow:0 0 20px rgba(37,99,235,.25);
+}
+.svc-name {
+  font-family:'Syne', sans-serif;
+  font-size:1.1rem; font-weight:700;
+  margin-bottom:.6rem;
+}
+.svc-desc { font-size:.85rem; color:var(--muted); line-height:1.7; }
+.svc-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.2rem; }
+.svc-tag {
+  font-size:.65rem; letter-spacing:.05em;
+  background:rgba(37,99,235,.1);
+  border:1px solid rgba(37,99,235,.2);
+  color:var(--blue2); padding:.2rem .6rem; border-radius:4px;
+}
+
+/* =========================================================
+   PROCESS
+========================================================= */
+#process { background:var(--navy); }
+
+.process-layout {
+  display:grid; grid-template-columns:1fr 2fr;
+  gap:5rem; margin-top:4rem; align-items:start;
+}
+.process-sticky { position:sticky; top:120px; }
+.process-steps { display:flex; flex-direction:column; gap:0; }
+
+.step {
+  display:grid; grid-template-columns:60px 1fr;
+  gap:1.5rem;
+  padding:2rem 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  cursor:default;
+}
+.step:last-child { border-bottom:none; }
+.step-num-wrap {
+  display:flex; flex-direction:column; align-items:center; gap:0;
+}
+.step-num {
+  font-family:'Syne', sans-serif;
+  font-size:2rem; font-weight:800;
+  color:var(--border2);
+  line-height:1;
+  transition:color .3s;
+}
+.step:hover .step-num { color:var(--blue2); }
+.step-line { flex:1; width:1px; background:var(--border); margin-top:.5rem; }
+.step-title {
+  font-family:'Syne', sans-serif;
+  font-size:1.15rem; font-weight:700;
+  margin-bottom:.5rem;
+  transition:color .3s;
+}
+.step:hover .step-title { color:var(--cyan); }
+.step-desc { font-size:.875rem; color:var(--muted); line-height:1.75; }
+.step-duration {
+  font-size:.7rem; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--blue2);
+  margin-top:.75rem; font-weight:500;
+}
+
+/* =========================================================
+   PROJECTS / PORTFOLIO
+========================================================= */
+#portfolio { background:var(--navy2); }
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px; margin-top:3.5rem;
+}
+
+.proj-card {
+  background:var(--navy);
+  position:relative; overflow:hidden;
+  aspect-ratio:4/3;
+  cursor:pointer;
+}
+.proj-visual {
+  position:absolute; inset:0;
+  transition:transform .5s ease;
+}
+.proj-card:hover .proj-visual { transform:scale(1.05); }
+
+/* Project visual placeholders - CSS illustrations */
+.pv1 {
+  background:linear-gradient(135deg, #0f1f4a 0%, #1a3a6e 50%, #0c2040 100%);
+}
+.pv1::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 70% 40%, rgba(37,99,235,.5) 0%, transparent 50%),
+    repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(37,99,235,.05) 31px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(37,99,235,.05) 41px);
+}
+.pv2 {
+  background:linear-gradient(220deg, #071a12, #0d3a22, #061510);
+}
+.pv2::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 40% 60%, rgba(6,182,212,.4) 0%, transparent 55%);
+}
+.pv3 {
+  background:linear-gradient(45deg, #1a0f30, #2a1a50, #120a25);
+}
+.pv3::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 60% 30%, rgba(139,92,246,.5) 0%, transparent 50%);
+}
+.pv4 {
+  background:linear-gradient(180deg, #1a1203, #2e2006, #0f0a02);
+}
+.pv4::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(251,191,36,.3) 0%, transparent 55%);
+}
+.pv5 {
+  background:linear-gradient(135deg, #1a0a0a, #3a1515, #120808);
+}
+.pv5::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 35% 45%, rgba(239,68,68,.35) 0%, transparent 50%);
+}
+.pv6 {
+  background:linear-gradient(90deg, #071218, #0f2535, #071218);
+}
+.pv6::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 65% 55%, rgba(6,182,212,.3) 0%, transparent 50%);
+}
+
+.proj-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(7,13,31,.95) 0%, rgba(7,13,31,.4) 50%, transparent 100%);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:1.75rem;
+  opacity:0; transition:opacity .4s;
+}
+.proj-card:hover .proj-overlay { opacity:1; }
+.proj-always {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:1.5rem;
+  background:linear-gradient(to top, rgba(7,13,31,.9), transparent);
+}
+.proj-tag {
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--cyan); margin-bottom:.4rem; font-weight:500;
+}
+.proj-name {
+  font-family:'Syne', sans-serif;
+  font-size:1rem; font-weight:700;
+}
+.proj-link {
+  display:inline-flex; align-items:center; gap:.4rem;
+  font-size:.78rem; color:var(--blue2); margin-top:.75rem;
+  text-decoration:none; font-weight:500;
+  transition:color .2s;
+}
+.proj-link:hover { color:var(--cyan); }
+
+/* =========================================================
+   TECH STACK
+========================================================= */
+#tech { background:var(--navy); padding:5rem 5vw; }
+
+.tech-scroll {
+  display:flex; gap:1.5rem; flex-wrap:wrap;
+  margin-top:2.5rem;
+}
+.tech-pill {
+  display:flex; align-items:center; gap:.6rem;
+  background:rgba(12,21,48,.8);
+  border:1px solid var(--border2);
+  padding:.6rem 1.1rem; border-radius:8px;
+  transition:border-color .25s, background .25s, transform .2s;
+  cursor:default;
+}
+.tech-pill:hover {
+  border-color:var(--blue2);
+  background:rgba(37,99,235,.08);
+  transform:translateY(-2px);
+}
+.tech-pill-icon { font-size:1.2rem; }
+.tech-pill-name { font-size:.8rem; font-weight:500; color:var(--white2); }
+
+/* =========================================================
+   TRUST / WHY US
+========================================================= */
+#trust { background:var(--navy2); }
+
+.trust-layout {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; margin-top:3.5rem; align-items:center;
+}
+
+.trust-points { display:flex; flex-direction:column; gap:0; }
+.trust-point {
+  display:flex; gap:1.25rem; align-items:flex-start;
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--border);
+  transition:background .2s;
+}
+.trust-point:last-child { border-bottom:none; }
+.tp-icon-wrap {
+  width:44px; height:44px; flex-shrink:0;
+  border-radius:10px;
+  background:rgba(37,99,235,.1);
+  border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem;
+  transition:box-shadow .3s, background .3s;
+}
+.trust-point:hover .tp-icon-wrap {
+  background:rgba(37,99,235,.2);
+  box-shadow:0 0 20px rgba(37,99,235,.2);
+}
+.tp-title {
+  font-family:'Syne', sans-serif;
+  font-size:.95rem; font-weight:700; margin-bottom:.3rem;
+}
+.tp-desc { font-size:.83rem; color:var(--muted); line-height:1.7; }
+
+.trust-card {
+  background:var(--navy);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:2.5rem;
+  position:relative; overflow:hidden;
+}
+.trust-card::before {
+  content:'';
+  position:absolute; top:-60px; right:-60px;
+  width:200px; height:200px;
+  background:radial-gradient(circle, rgba(37,99,235,.2), transparent 70%);
+  border-radius:50%;
+}
+
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2rem; }
+.stat-block { text-align:center; }
+.stat-big {
+  font-family:'Syne', sans-serif;
+  font-size:2.8rem; font-weight:800;
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+}
+.stat-lbl { font-size:.75rem; color:var(--muted); margin-top:.35rem; font-weight:500; }
+
+.trust-quote {
+  font-size:.9rem; font-style:italic;
+  color:var(--muted); line-height:1.75;
+  border-left:2px solid var(--blue);
+  padding-left:1rem;
+  margin-top:1.5rem;
+}
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+#testimonials { background:var(--navy); }
+
+.testi-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:2px; margin-top:3.5rem;
+}
+.testi-card {
+  background:var(--navy2);
+  padding:2rem;
+  position:relative; overflow:hidden;
+  transition:background .3s;
+}
+.testi-card:hover { background:var(--navy3); }
+.testi-top { display:flex; align-items:center; gap:.75rem; margin-bottom:1.25rem; }
+.testi-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--grad);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne', sans-serif; font-size:1rem; font-weight:800; color:#fff;
+  flex-shrink:0;
+}
+.testi-name { font-family:'Syne', sans-serif; font-size:.88rem; font-weight:700; }
+.testi-role { font-size:.72rem; color:var(--muted); margin-top:.1rem; }
+.testi-stars { color:#fbbf24; font-size:.8rem; margin-bottom:.75rem; }
+.testi-text { font-size:.875rem; color:var(--muted); line-height:1.75; }
+.testi-verified {
+  display:inline-flex; align-items:center; gap:.35rem;
+  font-size:.65rem; color:var(--cyan); margin-top:1rem;
+  font-weight:500; letter-spacing:.05em;
+}
+.testi-verified::before { content:'✓'; }
+
+/* =========================================================
+   PRICING
+========================================================= */
+#pricing { background:var(--navy2); }
+
+.pricing-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:2px; margin-top:3.5rem;
+}
+.price-card {
+  background:var(--navy);
+  padding:2.5rem;
+  position:relative; overflow:hidden;
+  transition:background .3s;
+}
+.price-card.pop {
+  background:var(--blue);
+  box-shadow:0 0 60px rgba(37,99,235,.3);
+}
+.price-card.pop * { color:#fff !important; }
+.price-card.pop .price-tag-small { color:rgba(255,255,255,.7) !important; }
+.price-card.pop .price-feature { border-color:rgba(255,255,255,.15) !important; }
+.price-card.pop .price-btn { background:#fff !important; color:var(--blue) !important; }
+.price-card.pop .price-btn:hover { background:var(--white2) !important; }
+
+.pop-label {
+  font-size:.65rem; letter-spacing:.2em; text-transform:uppercase;
+  background:rgba(255,255,255,.15);
+  color:#fff; padding:.25rem .75rem; border-radius:100px;
+  display:inline-block; margin-bottom:1.5rem;
+}
+
+.price-tier {
+  font-family:'Syne', sans-serif;
+  font-size:.7rem; font-weight:600; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--cyan); margin-bottom:.5rem;
+}
+.price-card.pop .price-tier { color:rgba(255,255,255,.8); }
+
+.price-amount {
+  font-family:'Syne', sans-serif;
+  font-size:2.8rem; font-weight:800; line-height:1;
+  margin-bottom:.25rem;
+}
+.price-tag-small { font-size:.8rem; color:var(--muted); margin-bottom:2rem; }
+
+.price-features { list-style:none; margin-bottom:2rem; }
+.price-feature {
+  font-size:.85rem; color:var(--muted);
+  padding:.65rem 0;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:.5rem;
+}
+.price-feature::before { content:'→'; color:var(--blue2); font-size:.75rem; flex-shrink:0; }
+.price-card.pop .price-feature::before { color:rgba(255,255,255,.7); }
+
+.price-btn {
+  display:block; text-align:center;
+  font-family:'Syne', sans-serif;
+  font-size:.8rem; font-weight:700; letter-spacing:.05em;
+  color:var(--white); text-decoration:none;
+  background:transparent; border:1.5px solid var(--border2);
+  padding:.85rem; border-radius:8px;
+  transition:all .25s;
+}
+.price-btn:hover { border-color:var(--blue2); background:rgba(37,99,235,.1); }
+
+/* =========================================================
+   CONTACT
+========================================================= */
+#contact { background:var(--navy); position:relative; overflow:hidden; }
+
+.contact-bg-glow {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:600px; height:400px;
+  background:radial-gradient(ellipse, rgba(37,99,235,.1) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.contact-layout {
+  display:grid; grid-template-columns:1fr 1.1fr;
+  gap:5rem; position:relative; z-index:1;
+  align-items:start;
+}
+
+.contact-info-block {
+  display:flex; align-items:flex-start; gap:1rem;
+  margin-bottom:1.5rem;
+}
+.ci-icon {
+  width:44px; height:44px; flex-shrink:0;
+  border-radius:10px;
+  background:rgba(37,99,235,.1);
+  border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+}
+.ci-label { font-size:.7rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.25rem; }
+.ci-value { font-size:.92rem; color:var(--white2); font-weight:500; line-height:1.5; }
+.ci-value a { color:var(--cyan); text-decoration:none; transition:opacity .2s; }
+.ci-value a:hover { opacity:.7; }
+
+.wa-btn {
+  display:inline-flex; align-items:center; gap:.75rem;
+  background:#25d366; color:#fff;
+  font-family:'Syne', sans-serif;
+  font-size:.85rem; font-weight:700;
+  padding:.9rem 1.75rem; border-radius:10px;
+  text-decoration:none; margin-top:1rem;
+  transition:all .25s;
+  box-shadow:0 4px 20px rgba(37,211,102,.25);
+}
+.wa-btn:hover { background:#22c55e; transform:translateY(-2px); box-shadow:0 8px 30px rgba(37,211,102,.3); }
+
+/* Contact Form */
+.contact-form { display:flex; flex-direction:column; gap:2px; }
+.cf-row { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.cf-group { display:flex; flex-direction:column; }
+.cf-label {
+  font-size:.62rem; letter-spacing:.25em; text-transform:uppercase;
+  font-weight:600; color:var(--cyan);
+  background:var(--navy2);
+  padding:.7rem 1.1rem .2rem;
+}
+.cf-input, .cf-select, .cf-textarea {
+  background:var(--navy2);
+  border:none; outline:none;
+  border-bottom:1.5px solid transparent;
+  color:var(--white);
+  font-family:'DM Sans', sans-serif;
+  font-size:.9rem;
+  padding:.4rem 1.1rem .9rem;
+  transition:border-color .25s;
+  -webkit-appearance:none;
+}
+.cf-input:focus, .cf-select:focus, .cf-textarea:focus { border-bottom-color:var(--cyan); }
+.cf-select option { background:var(--navy2); }
+.cf-textarea { resize:vertical; min-height:90px; }
+.cf-submit {
+  font-family:'Syne', sans-serif;
+  font-size:.82rem; font-weight:700; letter-spacing:.06em;
+  background:var(--blue); color:#fff; border:none;
+  padding:1.1rem 2rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:.75rem;
+  transition:all .25s; margin-top:2px;
+}
+.cf-submit:hover { background:var(--blue2); }
+
+.form-ok {
+  display:none; text-align:center;
+  padding:3.5rem 2rem; background:var(--navy2);
+  flex-direction:column; align-items:center; gap:1rem;
+}
+.form-ok.show { display:flex; }
+.form-ok-icon { font-size:2.5rem; color:var(--cyan); }
+.form-ok h3 {
+  font-family:'Syne', sans-serif;
+  font-size:1.5rem; font-weight:800;
+}
+.form-ok p { font-size:.875rem; color:var(--muted); }
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  padding:3.5rem 5vw 2rem;
+}
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem;
+  padding-bottom:2.5rem;
+  border-bottom:1px solid var(--border);
+}
+.footer-tagline { font-size:.85rem; color:var(--muted); line-height:1.7; margin-top:.5rem; max-width:280px; }
+.footer-col h4 {
+  font-family:'Syne', sans-serif;
+  font-size:.65rem; letter-spacing:.25em; text-transform:uppercase;
+  color:var(--cyan); margin-bottom:1.25rem;
+}
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:.6rem; }
+.footer-col ul a { font-size:.85rem; color:var(--muted); text-decoration:none; transition:color .2s; }
+.footer-col ul a:hover { color:var(--white2); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-copy { font-size:.75rem; color:var(--muted); }
+.footer-socials { display:flex; gap:.75rem; }
+.fsoc {
+  width:34px; height:34px; border-radius:8px;
+  border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); text-decoration:none; font-size:.8rem;
+  transition:all .25s;
+}
+.fsoc:hover { border-color:var(--blue2); color:var(--blue2); background:rgba(37,99,235,.08); }
+
+/* =========================================================
+   REVEAL ANIMATION
+========================================================= */
+.reveal {
+  opacity:0; transform:translateY(24px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.vis { opacity:1; transform:translateY(0); }
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:1024px){
+  .hero-code-deco { display:none; }
+  .hero-content { max-width:100%; }
+  nav { padding:1rem 4vw; }
+  .nav-links, .nav-cta { display:none; }
+  .hamburger { display:flex; }
+  section { padding:5rem 4vw; }
+  .services-top, .trust-layout, .contact-layout { grid-template-columns:1fr; gap:2.5rem; }
+  .services-grid, .projects-grid, .testi-grid, .pricing-grid { grid-template-columns:1fr 1fr; }
+  .process-layout { grid-template-columns:1fr; }
+  .process-sticky { position:static; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:600px){
+  .services-grid, .projects-grid, .testi-grid, .pricing-grid { grid-template-columns:1fr; }
+  .cf-row { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+  .trustbar-inner { gap:1rem; }
+  .trust-sep { display:none; }
+  .footer-top { grid-template-columns:1fr; }
+  .hero-title { font-size:2.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo-wrap">
+    <!-- SVG Logo -->
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="14" fill="url(#lg1)"/>
+      <path d="M14 24L22 32L14 40" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M28 38L36 22" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 24L48 32L40 40" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1d4ed8"/>
+          <stop offset="100%" stop-color="#0891b2"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  <div class="loader-text">Initializing Web-Devs</div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#portfolio" onclick="closeMenu()">Work</a>
+  <a href="#trust" onclick="closeMenu()">Why Us</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <!-- Logo -->
+  <a href="#hero" class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="14" fill="url(#nlg)"/>
+      <path d="M14 24L22 32L14 40" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M28 38L36 22" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M40 24L48 32L40 40" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+      <defs>
+        <linearGradient id="nlg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1d4ed8"/>
+          <stop offset="100%" stop-color="#0891b2"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="nav-logo-text">Web<span>-Devs</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#trust">Why Us</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Free Quote</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <!-- Code card decoration -->
+  <div class="hero-code-deco" aria-hidden="true">
+    <div class="code-topbar">
+      <div class="code-dot cd1"></div>
+      <div class="code-dot cd2"></div>
+      <div class="code-dot cd3"></div>
+      <span class="code-filename">index.js — Web-Devs</span>
+    </div>
+    <div>
+      <span class="c-cm">// Your vision, our code 🚀</span><br>
+      <span class="c-kw">const</span> <span class="c-fn">buildProject</span> = (<span class="c-val">client</span>) => {<br>
+      &nbsp;&nbsp;<span class="c-kw">const</span> result = {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;design: <span class="c-str">"pixel-perfect"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;performance: <span class="c-num">100</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;responsive: <span class="c-val">true</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;delivered: <span class="c-str">"on-time"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;support: <span class="c-str">"lifetime"</span><br>
+      &nbsp;&nbsp;};<br>
+      &nbsp;&nbsp;<span class="c-kw">return</span> client.<span class="c-fn">succeed</span>(result);<br>
+      };<br><br>
+      <span class="c-tag">&lt;</span><span class="c-att">Website</span><br>
+      &nbsp;&nbsp;<span class="c-att">type</span>=<span class="c-str">"professional"</span><br>
+      &nbsp;&nbsp;<span class="c-att">status</span>=<span class="c-str">"live"</span><br>
+      <span class="c-tag">/&gt;</span><span class="typing-cursor"></span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span class="badge-text">Available for new projects · Warangal</span>
+    </div>
+
+    <h1 class="hero-title">
+      We Build Websites<br>That <span class="line-grad">Win Business</span>
+    </h1>
+
+    <p class="hero-sub">
+      Professional web development from Warangal. Fast, beautiful, and conversion-optimised websites and web apps — delivered on time, every time.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Start Your Project
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#portfolio" class="btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+        See Our Work
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-ind">
+    <div class="scroll-arrow"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===================== TRUST BAR ===================== -->
+<div id="trustbar">
+  <div class="trustbar-inner">
+    <div class="trust-item">
+      <span class="trust-icon">✅</span>
+      <span class="trust-label"><strong>50+</strong> Projects Delivered</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">⭐</span>
+      <span class="trust-label"><strong>5-Star</strong> Client Ratings</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">⚡</span>
+      <span class="trust-label"><strong>On-time</strong> Delivery Guarantee</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <span class="trust-label"><strong>100%</strong> Secure & HTTPS</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">🤝</span>
+      <span class="trust-label"><strong>Free</strong> Consultation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services">
+  <div class="services-top">
+    <div>
+      <div class="section-tag reveal">What We Do</div>
+      <h2 class="section-title reveal">End-to-End <span>Web Solutions</span></h2>
+      <p class="section-sub reveal">From a simple landing page to a full-scale web application — we have the skills to bring your idea to life.</p>
+    </div>
+    <p class="services-cta-text reveal">
+      Not sure what you need? <a href="#contact">Book a free 30-min consultation</a> and we'll map out the right solution for your business — no pressure, no commitment.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🌐</div>
+      <div class="svc-name">Business Websites</div>
+      <p class="svc-desc">Professional, fast-loading websites that represent your brand and convert visitors into customers. Mobile-first by default.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">HTML/CSS</span>
+        <span class="svc-tag">WordPress</span>
+        <span class="svc-tag">SEO</span>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">🛒</div>
+      <div class="svc-name">E-Commerce Stores</div>
+      <p class="svc-desc">Fully functional online stores with payment gateways, product management, order tracking, and inventory systems.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">WooCommerce</span>
+        <span class="svc-tag">Shopify</span>
+        <span class="svc-tag">Razorpay</span>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">⚙️</div>
+      <div class="svc-name">Web Applications</div>
+      <p class="svc-desc">Custom web apps with dashboards, user authentication, databases, and APIs — built to scale with your growing business.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">React</span>
+        <span class="svc-tag">Node.js</span>
+        <span class="svc-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">📱</div>
+      <div class="svc-name">Landing Pages</div>
+      <p class="svc-desc">High-converting single-page sites for campaigns, product launches, and lead generation — designed to make every click count.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">CRO</span>
+        <span class="svc-tag">Analytics</span>
+        <span class="svc-tag">A/B Testing</span>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">🔧</div>
+      <div class="svc-name">Website Redesign</div>
+      <p class="svc-desc">Transform your outdated website into a modern, high-performance platform that keeps users engaged and boosts your credibility.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">UX Audit</span>
+        <span class="svc-tag">Migration</span>
+        <span class="svc-tag">Speed Boost</span>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">🛡️</div>
+      <div class="svc-name">Maintenance & Support</div>
+      <p class="svc-desc">We don't just build and disappear. Ongoing updates, security patches, backups, and performance monitoring for your site.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">Security</span>
+        <span class="svc-tag">Backups</span>
+        <span class="svc-tag">Updates</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section id="process">
+  <div class="section-tag reveal">How We Work</div>
+  <h2 class="section-title reveal">A Process Built for <span>Clarity</span></h2>
+  <p class="section-sub reveal">We eliminate surprises. You always know what's happening, when, and why — at every stage.</p>
+
+  <div class="process-layout">
+    <div class="process-sticky reveal">
+      <div style="padding:2rem; background:var(--navy2); border:1px solid var(--border2); border-radius:12px;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🗓️</div>
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; margin-bottom:.75rem;">Typical Project Timeline</h3>
+        <p style="font-size:.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.5rem;">Most websites are delivered within 7–21 days depending on complexity. We give you a firm date before we begin — and we stick to it.</p>
+        <a href="#contact" class="btn-primary" style="width:100%; text-align:center; justify-content:center;">Start Today →</a>
+      </div>
+    </div>
+
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num">01</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Discovery Call</div>
+          <p class="step-desc">A focused 30-minute call to understand your goals, target audience, budget, and timeline. No technical jargon — just a real conversation about your business and what you need.</p>
+          <div class="step-duration">⏱ Day 1</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num">02</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Proposal & Agreement</div>
+          <p class="step-desc">We send you a detailed written proposal: scope, deliverables, timeline, and cost — all locked in. No surprises, no scope creep. You approve and we begin.</p>
+          <div class="step-duration">⏱ Day 2–3</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num">03</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Design & Development</div>
+          <p class="step-desc">We design first, code second. You see mockups before a single line of code is written. Then we build using best-in-class technologies for speed, security, and scalability.</p>
+          <div class="step-duration">⏱ Day 4–18</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num">04</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Review & Revisions</div>
+          <p class="step-desc">We send you a private staging link to review. Feedback rounds are structured and fast — we incorporate your changes within 24 hours until you're fully satisfied.</p>
+          <div class="step-duration">⏱ Day 19–21</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num">05</div>
+        </div>
+        <div>
+          <div class="step-title">Launch & Handover</div>
+          <p class="step-desc">We go live together. Full handover of code, domain, hosting credentials, and a walkthrough video so you're never dependent on us for basic updates. Post-launch support included for 30 days.</p>
+          <div class="step-duration">⏱ Day 21</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<section id="portfolio">
+  <div class="section-tag reveal">Our Work</div>
+  <h2 class="section-title reveal">Selected <span>Projects</span></h2>
+  <p class="section-sub reveal">A cross-section of recent client work — from local businesses to growing startups.</p>
+
+  <div class="projects-grid" style="margin-top:3.5rem;">
+    <div class="proj-card reveal">
+      <div class="proj-visual pv1"></div>
+      <div class="proj-always">
+        <div class="proj-tag">E-Commerce</div>
+        <div class="proj-name">ShopLocal Warangal</div>
+      </div>
+      <div class="proj-overlay">
+        <div class="proj-tag">E-Commerce · WooCommerce</div>
+        <div class="proj-name">ShopLocal Warangal</div>
+        <a href="#contact" class="proj-link">Start Similar Project →</a>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-visual pv2"></div>
+      <div class="proj-always">
+        <div class="proj-tag">Business Website</div>
+        <div class="proj-name">GreenMart Agritech</div>
+      </div>
+      <div class="proj-overlay">
+        <div class="proj-tag">Business Website · React</div>
+        <div class="proj-name">GreenMart Agritech</div>
+        <a href="#contact" class="proj-link">Start Similar Project →</a>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-visual pv3"></div>
+      <div class="proj-always">
+        <div class="proj-tag">Web App</div>
+        <div class="proj-name">EduTrack Dashboard</div>
+      </div>
+      <div class="proj-overlay">
+        <div class="proj-tag">Web Application · Node.js</div>
+        <div class="proj-name">EduTrack Dashboard</div>
+        <a href="#contact" class="proj-link">Start Similar Project →</a>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-visual pv4"></div>
+      <div class="proj-always">
+        <div class="proj-tag">Restaurant</div>
+        <div class="proj-name">Spice Garden Menu + Orders</div>
+      </div>
+      <div class="proj-overlay">
+        <div class="proj-tag">Restaurant · Online Ordering</div>
+        <div class="proj-name">Spice Garden</div>
+        <a href="#contact" class="proj-link">Start Similar Project →</a>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-visual pv5"></div>
+      <div class="proj-always">
+        <div class="proj-tag">Landing Page</div>
+        <div class="proj-name">NovaBuild Real Estate</div>
+      </div>
+      <div class="proj-overlay">
+        <div class="proj-tag">Landing Page · Lead Gen</div>
+        <div class="proj-name">NovaBuild Real Estate</div>
+        <a href="#contact" class="proj-link">Start Similar Project →</a>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-visual pv6"></div>
+      <div class="proj-always">
+        <div class="proj-tag">Portfolio</div>
+        <div class="proj-name">Dr. Ravi Clinic Website</div>
+      </div>
+      <div class="proj-overlay">
+        <div class="proj-tag">Healthcare · Booking</div>
+        <div class="proj-name">Dr. Ravi Clinic</div>
+        <a href="#contact" class="proj-link">Start Similar Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TECH STACK ===================== -->
+<section id="tech">
+  <div class="section-tag reveal">Technology</div>
+  <h2 class="section-title reveal">We Work With <span>Industry Standards</span></h2>
+  <p class="section-sub reveal">Battle-tested tools chosen for performance, security, and maintainability — not just trends.</p>
+
+  <div class="tech-scroll reveal">
+    <div class="tech-pill"><span class="tech-pill-icon">⚛️</span><span class="tech-pill-name">React.js</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🌿</span><span class="tech-pill-name">Node.js</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🔷</span><span class="tech-pill-name">TypeScript</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🗄️</span><span class="tech-pill-name">MySQL</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🍃</span><span class="tech-pill-name">MongoDB</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🐘</span><span class="tech-pill-name">PHP</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🔵</span><span class="tech-pill-name">WordPress</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🟢</span><span class="tech-pill-name">Vue.js</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">▲</span><span class="tech-pill-name">Next.js</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🎨</span><span class="tech-pill-name">Tailwind CSS</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">☁️</span><span class="tech-pill-name">AWS</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🐙</span><span class="tech-pill-name">GitHub</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🔥</span><span class="tech-pill-name">Firebase</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">🛒</span><span class="tech-pill-name">WooCommerce</span></div>
+    <div class="tech-pill"><span class="tech-pill-icon">💳</span><span class="tech-pill-name">Razorpay</span></div>
+  </div>
+</section>
+
+<!-- ===================== WHY US / TRUST ===================== -->
+<section id="trust">
+  <div class="section-tag reveal">Why Web-Devs</div>
+  <h2 class="section-title reveal">Reasons Clients <span>Trust Us</span></h2>
+
+  <div class="trust-layout">
+    <div class="trust-points">
+      <div class="trust-point reveal">
+        <div class="tp-icon-wrap">📋</div>
+        <div>
+          <div class="tp-title">Written Agreements, Zero Ambiguity</div>
+          <p class="tp-desc">Every project starts with a clear written contract. Scope, timeline, price — all documented. No verbal promises, no scope creep.</p>
+        </div>
+      </div>
+      <div class="trust-point reveal">
+        <div class="tp-icon-wrap">🚀</div>
+        <div>
+          <div class="tp-title">On-Time or It's Free</div>
+          <p class="tp-desc">We commit to delivery dates and we honour them. If we miss our agreed deadline without valid reason, you don't pay for the delay.</p>
+        </div>
+      </div>
+      <div class="trust-point reveal">
+        <div class="tp-icon-wrap">💬</div>
+        <div>
+          <div class="tp-title">Daily Communication</div>
+          <p class="tp-desc">You get WhatsApp/phone access to your developer. Progress updates every day — never left wondering what's happening.</p>
+        </div>
+      </div>
+      <div class="trust-point reveal">
+        <div class="tp-icon-wrap">🔑</div>
+        <div>
+          <div class="tp-title">You Own Everything</div>
+          <p class="tp-desc">Full ownership of code, domain, and hosting from day one. We hand over everything — you're never locked into us.</p>
+        </div>
+      </div>
+      <div class="trust-point reveal">
+        <div class="tp-icon-wrap">🛡️</div>
+        <div>
+          <div class="tp-title">30-Day Free Support</div>
+          <p class="tp-desc">Post-launch bugs? We fix them free within 30 days. After that, affordable retainer plans keep you covered long-term.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-card reveal">
+      <div class="stats-grid">
+        <div class="stat-block">
+          <div class="stat-big">50+</div>
+          <div class="stat-lbl">Projects Delivered</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-big">100%</div>
+          <div class="stat-lbl">On-time Rate</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-big">5★</div>
+          <div class="stat-lbl">Average Rating</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-big">3+</div>
+          <div class="stat-lbl">Years Experience</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:1.5rem; margin-top:.5rem;">
+        <div style="font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); margin-bottom:1rem; font-weight:600;">Local & Reliable</div>
+        <div class="contact-info-block" style="display:flex; gap:.75rem; margin-bottom:.75rem;">
+          <span style="font-size:1.2rem;">📍</span>
+          <div>
+            <div style="font-size:.75rem; font-weight:500; color:var(--white2);">8-7-46, Girimajipet, Warangal</div>
+            <div style="font-size:.75rem; color:var(--muted);">Near CKM Hospital · Telangana</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:.75rem; align-items:center;">
+          <span style="font-size:1.2rem;">📞</span>
+          <a href="tel:+918106873903" style="font-size:.875rem; color:var(--white2); text-decoration:none; font-weight:500;">+91 81068 73903</a>
+        </div>
+      </div>
+
+      <div class="trust-quote">
+        "They built our restaurant website in 8 days flat. The ordering system works perfectly and our online orders tripled in the first month."
+        <div style="margin-top:.5rem; font-size:.72rem; color:var(--cyan); font-style:normal; font-weight:600;">— Srinivas R., Restaurant Owner, Warangal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials">
+  <div class="section-tag reveal">Client Reviews</div>
+  <h2 class="section-title reveal">Don't Take Our <span>Word for It</span></h2>
+  <p class="section-sub reveal">Real feedback from real businesses we've worked with across Warangal and beyond.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-top">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <div class="testi-name">Srinivas Reddy</div>
+          <div class="testi-role">Restaurant Owner · Warangal</div>
+        </div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Web-Devs built our entire restaurant website with an online ordering system in just 8 days. The team communicated every single day and delivered exactly what they promised. Our online orders have tripled!</p>
+      <div class="testi-verified">Verified Client</div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-top">
+        <div class="testi-avatar">PK</div>
+        <div>
+          <div class="testi-name">Priya Kumari</div>
+          <div class="testi-role">Boutique Owner · Hyderabad</div>
+        </div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">I was nervous about getting an e-commerce store built — it felt so technical. But the team made it simple, explained everything in Telugu when needed, and my store was live in 2 weeks. Highly recommended!</p>
+      <div class="testi-verified">Verified Client</div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-top">
+        <div class="testi-avatar">MK</div>
+        <div>
+          <div class="testi-name">Mohammed Khalid</div>
+          <div class="testi-role">Clinic Manager · Warangal</div>
+        </div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Our clinic needed a professional online presence urgently. Web-Devs understood our requirements, designed a clean site with appointment booking, and even trained our staff to update content. Exceptional service.</p>
+      <div class="testi-verified">Verified Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing">
+  <div class="section-tag reveal">Transparent Pricing</div>
+  <h2 class="section-title reveal">Simple Packages, <span>No Hidden Fees</span></h2>
+  <p class="section-sub reveal">Pick a plan or tell us your budget — we'll make it work. All prices are fixed, not hourly.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount">₹8,000</div>
+      <div class="price-tag-small">One-time · Delivered in 7 days</div>
+      <ul class="price-features">
+        <li class="price-feature">5-page professional website</li>
+        <li class="price-feature">Mobile responsive design</li>
+        <li class="price-feature">Contact form integration</li>
+        <li class="price-feature">Basic SEO setup</li>
+        <li class="price-feature">Google Maps + social links</li>
+        <li class="price-feature">30-day free support</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get Started</a>
+    </div>
+
+    <div class="price-card pop reveal">
+      <div class="pop-label">Most Popular</div>
+      <div class="price-tier">Professional</div>
+      <div class="price-amount">₹18,000</div>
+      <div class="price-tag-small">One-time · Delivered in 14 days</div>
+      <ul class="price-features">
+        <li class="price-feature">Up to 15 pages</li>
+        <li class="price-feature">Custom design (not a template)</li>
+        <li class="price-feature">CMS / Blog integration</li>
+        <li class="price-feature">Advanced SEO + speed optimisation</li>
+        <li class="price-feature">WhatsApp chat integration</li>
+        <li class="price-feature">Email setup (professional address)</li>
+        <li class="price-feature">Analytics dashboard</li>
+        <li class="price-feature">60-day free support</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get Started</a>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-tier">Enterprise</div>
+      <div class="price-amount">Custom</div>
+      <div class="price-tag-small">Scope-based · Let's discuss</div>
+      <ul class="price-features">
+        <li class="price-feature">E-Commerce / Web Applications</li>
+        <li class="price-feature">Custom database & backend</li>
+        <li class="price-feature">User login & dashboards</li>
+        <li class="price-feature">Payment gateway integration</li>
+        <li class="price-feature">API development & integrations</li>
+        <li class="price-feature">Scalable cloud hosting setup</li>
+        <li class="price-feature">Dedicated ongoing support</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="contact-bg-glow"></div>
+
+  <div class="contact-layout">
+    <div>
+      <div class="section-tag reveal">Contact Us</div>
+      <h2 class="section-title reveal">Let's Build Something <span>Great</span></h2>
+      <p class="section-sub reveal" style="margin-bottom:2.5rem;">Reach out by phone, WhatsApp, or fill in the form. We reply within a few hours during business days.</p>
+
+      <div class="contact-info-block reveal">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Our Location</div>
+          <div class="ci-value">8-7-46, Girimajipet, Warangal<br>Near CKM Hospital, Telangana — 506002</div>
+        </div>
+      </div>
+      <div class="contact-info-block reveal">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Call Us</div>
+          <div class="ci-value"><a href="tel:+918106873903">+91 81068 73903</a></div>
+        </div>
+      </div>
+      <div class="contact-info-block reveal">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <div class="ci-label">Working Hours</div>
+          <div class="ci-value">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: By appointment</div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/918106873903?text=Hi!%20I%20want%20to%20enquire%20about%20a%20website%20project." target="_blank" class="wa-btn reveal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.14 1.535 5.875L0 24l6.278-1.507A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.96 0-3.8-.51-5.4-1.4L2 22l1.44-4.495A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div>
+      <div class="contact-form" id="contactForm">
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label">Your Name *</label>
+            <input type="text" id="cf-name" class="cf-input" placeholder="Ravi Kumar" required>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Phone *</label>
+            <input type="tel" id="cf-phone" class="cf-input" placeholder="+91 98450 XXXXX" required>
+          </div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Email</label>
+          <input type="email" id="cf-email" class="cf-input" placeholder="you@email.com">
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">What Do You Need? *</label>
+          <select id="cf-type" class="cf-select" required>
+            <option value="">— Select Project Type —</option>
+            <option>Business Website</option>
+            <option>E-Commerce Store</option>
+            <option>Web Application</option>
+            <option>Landing Page</option>
+            <option>Website Redesign</option>
+            <option>Maintenance & Support</option>
+            <option>Not sure — Need advice</option>
+          </select>
+        </div>
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label">Budget Range</label>
+            <select id="cf-budget" class="cf-select">
+              <option>Under ₹10,000</option>
+              <option>₹10,000 – ₹25,000</option>
+              <option>₹25,000 – ₹50,000</option>
+              <option>₹50,000+</option>
+              <option>Discuss with team</option>
+            </select>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Timeline</label>
+            <select id="cf-timeline" class="cf-select">
+              <option>ASAP (within a week)</option>
+              <option>2–4 weeks</option>
+              <option>1–2 months</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Tell Us About Your Project</label>
+          <textarea id="cf-msg" class="cf-textarea" placeholder="Describe your business, what you need, any reference websites you like..."></textarea>
+        </div>
+        <button type="button" class="cf-submit" onclick="submitContact()">
+          <span>Send Message</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+
+      <div class="form-ok" id="formOk">
+        <div class="form-ok-icon">✦</div>
+        <h3>Message Received!</h3>
+        <p>We'll get back to you within a few hours on <strong style="color:var(--cyan);">+91 81068 73903</strong></p>
+        <p style="margin-top:.5rem;">Or reach us on WhatsApp anytime!</p>
+        <a href="https://wa.me/918106873903" target="_blank" class="wa-btn" style="margin-top:.5rem;">
+          Open WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#hero" class="nav-logo" style="text-decoration:none;">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="14" fill="url(#flg)"/>
+          <path d="M14 24L22 32L14 40" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 38L36 22" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M40 24L48 32L40 40" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          <defs>
+            <linearGradient id="flg" x1="0" y1="0" x2="64" y2="64">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#0891b2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="nav-logo-text">Web<span>-Devs</span></span>
+      </a>
+      <p class="footer-tagline">Professional web development from Warangal. Building fast, beautiful websites that help local businesses grow.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Business Websites</a></li>
+        <li><a href="#services">E-Commerce Stores</a></li>
+        <li><a href="#services">Web Applications</a></li>
+        <li><a href="#services">Landing Pages</a></li>
+        <li><a href="#services">Website Redesign</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#trust">Why Us</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wa.me/918106873903" target="_blank">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Web-Devs · 8-7-46, Girimajipet, Warangal, Telangana · <a href="tel:+918106873903" style="color:var(--muted); text-decoration:none;">+91 81068 73903</a></div>
+    <div class="footer-socials">
+      <a href="https://wa.me/918106873903" target="_blank" class="fsoc" title="WhatsApp">💬</a>
+      <a href="tel:+918106873903" class="fsoc" title="Call">📞</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* ---- Loader ---- */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('gone'), 2400);
+});
+
+/* ---- Custom cursor ---- */
+const dot = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx-4}px,${my-4}px)`;
+});
+(function animRing(){
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.transform = `translate(${rx-17}px,${ry-17}px)`;
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.svc-card,.proj-card,.tech-pill,.trust-point,.testi-card,.price-card').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hov'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hov'));
+});
+
+/* ---- Nav scroll ---- */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('stuck', window.scrollY > 60);
+});
+
+/* ---- Mobile menu ---- */
+function toggleMenu(){
+  const m = document.getElementById('mobMenu');
+  const h = document.getElementById('hamburger');
+  m.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* ---- Reveal on scroll ---- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ---- Contact form ---- */
+function submitContact(){
+  const name = document.getElementById('cf-name').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  const type = document.getElementById('cf-type').value;
+
+  if(!name || !phone || !type){
+    alert('Please fill in Name, Phone, and Project Type to proceed.');
+    return;
+  }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formOk').classList.add('show');
+}
+</script>
+</body>
+</html>
